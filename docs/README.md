@@ -1,5 +1,5 @@
-# Documentation
+# Documentación
 
-| Document | What it covers |
+| Documento | Contenido |
 | --- | --- |
-| [Building the dataset](building-the-dataset/README.md) | How `build_dataset.py` builds the table the project starts from, from idealista18, explained step by step: the `.rda` format, an ETL pipeline with enrichment and quality checks, and where ETL ends and modelling begins |
+| [Construcción del conjunto de datos](building-the-dataset/README.md) | Cómo `build_dataset.py` construye, paso a paso a partir de idealista18, la tabla de partida del proyecto: el formato `.rda`, una canalización ETL con enriquecimiento y controles de calidad, y dónde termina ETL y empieza el modelado |

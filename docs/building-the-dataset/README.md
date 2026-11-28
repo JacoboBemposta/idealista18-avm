@@ -1,50 +1,50 @@
-# Building the dataset
+# Construcción del conjunto de datos
 
-The project starts from one table, `data/idealista18_listings.parquet`: every 2018 sale listing of Madrid, Barcelona and Valencia in idealista18, one per row. [`build_dataset.py`](../../build_dataset.py) builds it from its public source with one command, as an **ETL** (extract, transform, load) pipeline: a data-engineering task rather than a machine-learning one, and the step every machine-learning project depends on. These two notebooks run the same pipeline one step at a time, and explain and check each step; using the table doesn't require them. The table is not stored in the repository: running the script, or the notebooks, rebuilds it.
+El proyecto parte de una tabla, `data/idealista18_listings.parquet`: contiene todos los anuncios de venta de 2018 de Madrid, Barcelona y Valencia incluidos en idealista18, uno por fila. [`build_dataset.py`](../../build_dataset.py) la construye desde la fuente pública con un único comando, mediante una canalización **ETL** (extracción, transformación y carga). Es una tarea de ingeniería de datos, no de aprendizaje automático, y un paso del que depende cualquier proyecto de aprendizaje automático. Estos dos notebooks recorren la misma canalización paso a paso y explican y comprueban cada fase. No hace falta abrirlos para utilizar la tabla. El repositorio no almacena la tabla: el script o los notebooks la vuelven a generar.
 
-| Notebook | What it covers |
+| Notebook | Contenido |
 | --- | --- |
-| [idealista18 and the .rda format](source_and_rda_format.ipynb) | Where the data comes from, its licence and its anonymisation; what an `.rda` file is, byte by byte; reading R objects from Python, including spatial (`sf`) objects and text encodings |
-| [An ETL pipeline for idealista18](etl_pipeline.ipynb) | Extract the three cities; check the source against its documentation; descriptive names and explicit types; decoding coded columns; enrichment with each listing's neighbourhood (a point-in-polygon join); recomputing the source's own distances; a data-quality report; load to Parquet |
+| [idealista18 y el formato .rda](source_and_rda_format.ipynb) | El origen, la licencia y la anonimización de los datos; qué contiene un archivo `.rda`, byte a byte; cómo leer objetos de R desde Python, incluidos los objetos espaciales (`sf`) y las codificaciones de texto |
+| [Una canalización ETL para idealista18](etl_pipeline.ipynb) | Extracción de las tres ciudades; comprobación de la fuente frente a su documentación; nombres descriptivos y tipos explícitos; descodificación de columnas con códigos; asignación del barrio de cada anuncio (unión punto en polígono); recálculo de las distancias de origen; informe de calidad de datos; carga en Parquet |
 
-## Where ETL ends and modelling begins
+## Dónde termina ETL y empieza el modelado
 
-The ETL stops at one line: a step belongs to it only if it learns nothing from the data and doesn't depend on how the data will be split for a model. Whatever is fitted to the data (a median, a list of categories, a cluster) is fitted later, on the training data only, inside the model's pipeline; the table is the same for every user, and each model builds what it needs from it. The same criterion, applied to every common preparation step: [Where data preparation ends and modelling begins](https://github.com/avidaldo/ai/blob/main/saa/data-preparation/where_preparation_ends.ipynb).
+La canalización ETL termina en una regla: un paso pertenece a ETL solo si no aprende nada de los datos y no depende de cómo se dividirán para entrenar un modelo. Cualquier valor que se ajuste a los datos —una mediana, una lista de categorías o un clúster— se calcula después, solo con los datos de entrenamiento y dentro de la canalización del modelo. La tabla es la misma para todos los usuarios; cada modelo construye lo que necesita. El mismo criterio aplicado a otros pasos habituales de preparación se explica en [Dónde termina la preparación de datos y empieza el modelado](https://github.com/avidaldo/ai/blob/main/saa/data-preparation/where_preparation_ends.ipynb).
 
-Here is where the steps of this project fall:
+Así se clasifican los pasos de este proyecto:
 
-| Step | Where it belongs | In this project |
+| Paso | Dónde corresponde | En este proyecto |
 | --- | --- | --- |
-| Extraction, descriptive names, types, decoded columns, one table for three cities | ETL: the pipeline | `.rda` → DataFrame; the redundant `geometry` column dropped; nullable integers |
-| Data-quality rules | ETL *reports* them and keeps every row; modelling decides what to do | prices rounded to €1,000; construction years after 2018. The report travels with the table; whether a construction year of 2291 becomes a missing value is a modelling decision |
-| Enrichment from fixed reference data | ETL: the pipeline | the neighbourhood of each listing; the distances to the centre and the metro, recomputed and checked against the source's |
-| Imputation, scaling, encoding | modelling, fitted on the training data | filling a missing construction year; one-hot encoding the neighbourhood |
-| Features fitted to the data | modelling, fitted on the training data | clusters of coordinates; a neighbourhood's average price |
-| Features built from *other listings' prices* | modelling, with the most care: the highest risk of leakage, and the time order matters too | the average price per m² of nearby listings |
-| Transforming the target | modelling | the logarithm of the price |
+| Extracción, nombres descriptivos, tipos, columnas descodificadas y una tabla para las tres ciudades | ETL: la canalización | `.rda` → DataFrame; se elimina la columna redundante `geometry`; se usan enteros que admiten valores ausentes |
+| Reglas de calidad de datos | ETL las informa y conserva todas las filas; el modelado decide qué hacer con ellas | precios redondeados a 1.000 €; años de construcción posteriores a 2018. El informe acompaña a la tabla; decidir si un año de construcción de 2291 se convierte en valor ausente corresponde al modelado |
+| Enriquecimiento con datos de referencia fijos | ETL: la canalización | barrio de cada anuncio; distancias al centro y al metro, recalculadas y comparadas con las de la fuente |
+| Imputación, escalado y codificación | modelado, ajustado con los datos de entrenamiento | completar un año de construcción ausente; codificación one-hot del barrio |
+| Variables calculadas a partir de los datos | modelado, ajustado con los datos de entrenamiento | clústeres de coordenadas; precio medio de un barrio |
+| Variables calculadas a partir de los precios de *otros anuncios* | modelado, con especial cuidado: tienen el mayor riesgo de fuga de información y el orden temporal también importa | precio medio por m² de los anuncios cercanos |
+| Transformación del objetivo | modelado | logaritmo del precio |
 
-**The landmark distances show where harmonising stops.** Computing the distance from a listing to its city's main street is enrichment, so it is ETL. The three cities measure it to three different streets, so the table keeps three columns, `dist_castellana_km`, `dist_diagonal_km` and `dist_blasco_km`, each empty outside its city. Merging them into one "distance to the landmark" column would look like harmonising, but it would hide a difference of meaning. Whether a model trained in one city can use another city's landmark is a modelling question, not the ETL's.
+**Las distancias a lugares de referencia muestran hasta dónde llega la armonización.** Calcular la distancia de un anuncio a la calle principal de su ciudad es un enriquecimiento y, por tanto, pertenece a ETL. Las tres ciudades miden la distancia a calles diferentes, así que la tabla conserva tres columnas: `dist_castellana_km`, `dist_diagonal_km` y `dist_blasco_km`. Cada una queda vacía fuera de su ciudad. Unirlas en una sola columna de «distancia al lugar de referencia» parecería armonizar los datos, pero ocultaría que las distancias representan cosas distintas. Decidir si un modelo entrenado en una ciudad puede usar la calle de referencia de otra es una cuestión de modelado, no de ETL.
 
-## Building the table
+## Construir la tabla
 
-With the dependencies of [`requirements.txt`](../../requirements.txt) installed, from the root of the repository:
+Con las dependencias de [`requirements.txt`](../../requirements.txt) instaladas, ejecuta desde la raíz del repositorio:
 
 ```bash
 python build_dataset.py
 ```
 
-The first run downloads the source files, about 14 MB, which can take a few minutes; later runs reuse them and take less than a minute. The script prints what each step of the pipeline does as it goes. With [uv](https://docs.astral.sh/uv/), `uv run --with-requirements requirements.txt python build_dataset.py` runs it without installing anything first, in a temporary environment with those packages.
+La primera ejecución descarga los archivos de origen, unos 14 MB, y puede tardar unos minutos. Las siguientes reutilizan esos archivos y tardan menos de un minuto. El script informa de cada paso de la canalización. Con [uv](https://docs.astral.sh/uv/), `uv run --with-requirements requirements.txt python build_dataset.py` ejecuta el script en un entorno temporal con esas dependencias, sin instalarlas antes.
 
-Everything is written under `data/`, which is not versioned: datasets are rebuilt, never committed.
+Todo se guarda en `data/`, que no se versiona: los conjuntos de datos se regeneran, no se suben al repositorio.
 
-| File | What it holds |
+| Archivo | Contenido |
 | --- | --- |
-| `data/raw_rda/*.rda` | the source files, downloaded once and kept for the next run |
-| `data/idealista18_listings.parquet` | the table: every listing of the three cities |
-| `data/idealista18_quality_report.csv` | how many rows break each quality rule |
+| `data/raw_rda/*.rda` | archivos de origen, descargados una vez y conservados para la siguiente ejecución |
+| `data/idealista18_listings.parquet` | la tabla con los anuncios de las tres ciudades |
+| `data/idealista18_quality_report.csv` | número de filas que incumple cada regla de calidad |
 
-The notebooks run the same pipeline and write the same files, with the same table. To follow it step by step, open them in order and run all their cells: the second one uses what the first one downloaded.
+Los notebooks recorren la misma canalización y generan los mismos archivos y la misma tabla. Para seguirla paso a paso, ábrelos en orden y ejecuta todas sus celdas: el segundo utiliza los archivos que descarga el primero.
 
-## Licence
+## Licencia
 
-idealista18 is published under the [Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/). Any table derived from it and used in public must be offered under the same licence, with this citation: Rey-Blanco, D., Arbués, P., López, F. & Páez, A. (2024). A geo-referenced micro-data set of real estate listings for Spain's three largest cities. *Environment and Planning B: Urban Analytics and City Science*. https://doi.org/10.1177/23998083241242844.
+idealista18 se publica con la [Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/). El uso es libre, con **atribución** (la cita anterior) y **compartir igual**: toda base de datos derivada que se utilice públicamente debe ofrecerse con la misma licencia. Cada tabla que se genere a partir de esta fuente en el repositorio debe conservar la cita y la licencia.
