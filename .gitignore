@@ -6,3 +6,6 @@ data/
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Word documents are kept locally, not versioned
+*.docx

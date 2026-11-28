@@ -1,36 +1,36 @@
 # idealista18-avm
 
-An automated valuation model (AVM) estimates the market value of a property. Banks, property portals and appraisers use them every day, and an estimate is only useful if it is clear how far it can be trusted. This project builds an AVM for homes for sale on real 2018 listings from Madrid, Barcelona and Valencia.
+Un modelo automatizado de valoración (AVM, *automated valuation model*) estima el valor de mercado de una vivienda. Los bancos, los portales inmobiliarios y los tasadores los usan a diario. Para que una estimación sea útil, hay que entender hasta qué punto podemos confiar en ella. Este proyecto construye un AVM con anuncios reales de viviendas en venta publicados en 2018 en Madrid, Barcelona y Valencia.
 
-## Getting started
+## Primeros pasos
 
-1. Fork this repository and clone your fork.
-2. Install the dependencies in `requirements.txt` (`pip install -r requirements.txt`, or uv or conda), and add the ones your own code uses.
-3. Build the table the project starts from, `data/idealista18_listings.parquet`, from the root of the repository:
+1. Crea un fork de este repositorio y clona tu copia.
+2. Instala las dependencias de `requirements.txt` (por ejemplo, con `pip install -r requirements.txt`, `uv` o `conda`) y añade las que necesite tu propio código.
+3. Genera la tabla de partida del proyecto, `data/idealista18_listings.parquet`, desde la raíz del repositorio:
 
    ```bash
    python build_dataset.py
    ```
 
-   The first run downloads the source data, about 14 MB, which can take a few minutes; later runs take less than a minute. The script says what it is doing at each step. `data/` is not versioned: each clone builds its own.
-4. Read [`00a_exploring_the_listings.ipynb`](00a_exploring_the_listings.ipynb): the exploration of the table behind the first model's decisions (which listings, which columns, and why).
-5. Open [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): it applies those decisions and prepares the columns of a first model. Continue working on it to create your first model.
+   La primera ejecución descarga los datos de origen, unos 14 MB, y puede tardar unos minutos. Las siguientes tardan menos de un minuto. El script explica cada paso. La carpeta `data/` no se incluye en Git: cada copia del repositorio genera sus propios datos.
+4. Lee [`00a_exploring_the_listings.ipynb`](00a_exploring_the_listings.ipynb): explora la tabla y las decisiones que guían el primer modelo, incluidos los anuncios y las columnas que se utilizarán y los motivos.
+5. Abre [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): aplica esas decisiones y prepara las columnas del primer modelo. Continúa el notebook para crear tu primer modelo.
 
 > [!NOTE]
-> **Optional reading: how the table is built.** [Building the dataset](docs/building-the-dataset/README.md) explains, in two notebooks, what `build_dataset.py` does and why: reading R data files, decoding columns, adding each listing's neighbourhood, checking the data's quality. It is data engineering rather than machine learning: the project starts from the table the script builds, and working on it doesn't require reading this.
+> **Lectura opcional: cómo se construye la tabla.** La guía [Construcción del conjunto de datos](docs/building-the-dataset/README.md) explica en dos notebooks qué hace `build_dataset.py` y por qué: lee archivos de datos de R, descodifica columnas, asigna a cada anuncio su barrio y comprueba la calidad de los datos. Es ingeniería de datos, no aprendizaje automático. El proyecto parte de la tabla que genera el script, así que no hace falta leer esa guía para trabajar con el modelo.
 
-The project's documentation is in [`docs/`](docs/README.md).
+La documentación del proyecto está en [`docs/`](docs/README.md).
 
-## Data and licence
+## Datos y licencia
 
-The source is [idealista18](https://github.com/paezha/idealista18) (Rey-Blanco, Arbués, López & Páez, 2024, *Environment and Planning B*, [doi:10.1177/23998083241242844](https://doi.org/10.1177/23998083241242844)): the sale listings of the idealista portal in Madrid, Barcelona and Valencia during 2018, extracted once per quarter. It holds 189,923 listings: 94,815 in Madrid, 61,486 in Barcelona and 33,622 in Valencia. Each has its asking price, floor area, rooms and bathrooms, amenities, construction year, data from the Spanish cadastre, coordinates, the distances to the city centre, the nearest metro station and a main street, its neighbourhood, and its quarter.
+La fuente es [idealista18](https://github.com/paezha/idealista18) (Rey-Blanco, Arbués, López y Páez, 2024, *Environment and Planning B*, [doi:10.1177/23998083241242844](https://doi.org/10.1177/23998083241242844)): anuncios de venta del portal idealista en Madrid, Barcelona y Valencia durante 2018, recopilados una vez por trimestre. Contiene 189.923 anuncios: 94.815 de Madrid, 61.486 de Barcelona y 33.622 de Valencia. Cada registro incluye el precio solicitado, la superficie, las habitaciones y los baños, los servicios de la vivienda, el año de construcción, datos del catastro español, las coordenadas, las distancias al centro de la ciudad, a la estación de metro más cercana y a una calle principal, el barrio y el trimestre.
 
-The working table, `data/idealista18_listings.parquet`, is built from the source by `build_dataset.py`, which also writes a report of what the data-quality checks found ([Building the dataset](docs/building-the-dataset/README.md) explains each step). The table is not cleaned for modelling: which columns and rows a model may use is a decision of the project, to justify.
+La tabla de trabajo, `data/idealista18_listings.parquet`, se construye a partir de la fuente con `build_dataset.py`. El script también genera un informe de las comprobaciones de calidad de los datos. La guía [Construcción del conjunto de datos](docs/building-the-dataset/README.md) explica cada paso. La tabla no se ha depurado para entrenar modelos: qué filas y columnas puede usar cada modelo es una decisión que el proyecto debe justificar.
 
-What the data is and isn't:
+Qué representan estos datos:
 
-- **Asking prices, not sale prices.** A model trained on them estimates what a seller asks.
-- **Anonymised on purpose.** Before publishing, the source's authors multiplied every price by a random factor between 0.975 and 1.025 and rounded it to €1,000, and moved every location 30 to 60 m in a random direction. No model can recover that noise, so it sets a floor under the error any estimate can reach.
-- **Licensed [ODbL v1.0](https://opendatacommons.org/licenses/odbl/1-0/).** It may be used, shared and adapted, citing the source above; a database derived from it and published must stay under the same licence.
+- **Precios solicitados, no precios de venta.** Un modelo entrenado con estos datos estima lo que pide el vendedor.
+- **Anonimización deliberada.** Antes de publicar los datos, sus autores multiplicaron cada precio por un factor aleatorio entre 0,975 y 1,025 y lo redondearon a 1.000 €. También desplazaron cada ubicación entre 30 y 60 metros en una dirección aleatoria. Ningún modelo puede recuperar ese ruido, que establece un límite mínimo al error de cualquier estimación.
+- **Licencia [ODbL v1.0](https://opendatacommons.org/licenses/odbl/1-0/).** Se permite usar, compartir y adaptar los datos citando la fuente. Si se publica una base de datos derivada, debe conservar la misma licencia.
 
-This repository stores no data: `build_dataset.py` downloads the source and builds the table on your machine. It is not affiliated with or endorsed by idealista.
+Este repositorio no almacena los datos: `build_dataset.py` descarga la fuente y genera la tabla en tu equipo. El proyecto no está afiliado a idealista ni cuenta con su respaldo.
