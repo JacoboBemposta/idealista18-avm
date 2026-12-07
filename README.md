@@ -14,7 +14,8 @@ Un modelo automatizado de valoración (AVM, *automated valuation model*) estima 
 
    La primera ejecución descarga los datos de origen, unos 14 MB, y puede tardar unos minutos. Las siguientes tardan menos de un minuto. El script explica cada paso. La carpeta `data/` no se incluye en Git: cada copia del repositorio genera sus propios datos.
 4. Lee [`00a_exploring_the_listings.ipynb`](00a_exploring_the_listings.ipynb): explora la tabla y las decisiones que guían el primer modelo, incluidos los anuncios y las columnas que se utilizarán y los motivos.
-5. Abre [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): aplica esas decisiones y prepara las columnas del primer modelo. Continúa el notebook para crear tu primer modelo.
+5. Lee [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): aplica esas decisiones y ajusta dos primeros modelos, una regresión lineal y un árbol de decisión. Sus errores sirven de referencia para los modelos posteriores.
+6. Continúa con las etapas del [plan de trabajo](WORK_PLAN.md), que indica qué pide cada etapa y cuándo se abre.
 
 > [!NOTE]
 > **Lectura opcional: cómo se construye la tabla.** La guía [Construcción del conjunto de datos](docs/building-the-dataset/README.md) explica en dos notebooks qué hace `build_dataset.py` y por qué: lee archivos de datos de R, descodifica columnas, asigna a cada anuncio su barrio y comprueba la calidad de los datos. Es ingeniería de datos, no aprendizaje automático. El proyecto parte de la tabla que genera el script, así que no hace falta leer esa guía para trabajar con el modelo.
