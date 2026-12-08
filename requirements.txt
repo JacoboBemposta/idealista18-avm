@@ -7,3 +7,4 @@ scikit-learn>=1.6
 shapely>=2.0
 matplotlib>=3.8
 jupyter
+xgboost
