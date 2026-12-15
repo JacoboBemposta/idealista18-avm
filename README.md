@@ -1,6 +1,6 @@
 # idealista18-avm
 
-An automated valuation model (AVM) estimates the market value of a property. Banks, property portals and appraisers use them every day, and an estimate is only useful if it is clear how far it can be trusted. This project builds an AVM for homes for sale on real 2018 listings from Madrid, Barcelona and Valencia.
+An automated valuation model (AVM) estimates the market value of a property. Banks, property portals and appraisers use them every day, and an estimate is only useful if it is clear how far it can be trusted. This project builds an AVM for homes for sale on real 2018 listings (the adverts of a property portal, each with its asking price) from Madrid, Barcelona and Valencia.
 
 ## Getting started
 
@@ -24,7 +24,7 @@ The project's documentation is in [`docs/`](docs/README.md).
 
 ## Data and licence
 
-The source is [idealista18](https://github.com/paezha/idealista18) (Rey-Blanco, Arbués, López & Páez, 2024, *Environment and Planning B*, [doi:10.1177/23998083241242844](https://doi.org/10.1177/23998083241242844)): the sale listings of the idealista portal in Madrid, Barcelona and Valencia during 2018, extracted once per quarter. It holds 189,923 listings: 94,815 in Madrid, 61,486 in Barcelona and 33,622 in Valencia. Each has its asking price, floor area, rooms and bathrooms, amenities, construction year, data from the Spanish cadastre, coordinates, the distances to the city centre, the nearest metro station and a main street, its neighbourhood, and its quarter.
+The source is [idealista18](https://github.com/paezha/idealista18) (Rey-Blanco, Arbués, López & Páez, 2024, *Environment and Planning B*, [doi:10.1177/23998083241242844](https://doi.org/10.1177/23998083241242844)): the sale listings of the idealista portal in Madrid, Barcelona and Valencia during 2018, extracted once per quarter. It holds 189,923 rows, each a listing as one extraction found it: 94,815 in Madrid, 61,486 in Barcelona and 33,622 in Valencia. Each has its asking price, floor area, rooms and bathrooms, amenities, construction year, data from the Spanish cadastre, coordinates, the distances to the city centre, the nearest metro station and a main street, its neighbourhood, and its quarter.
 
 The working table, `data/idealista18_listings.parquet`, is built from the source by `build_dataset.py`, which also writes a report of what the data-quality checks found ([Building the dataset](docs/building-the-dataset/README.md) explains each step). The table is not cleaned for modelling: which columns and rows a model may use is a decision of the project, to justify.
 
