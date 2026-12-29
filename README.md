@@ -16,7 +16,7 @@ An automated valuation model (AVM) estimates the market value of a property. Ban
 4. Read [`00a_exploring_the_listings.ipynb`](00a_exploring_the_listings.ipynb): the exploration of the table behind the first model's decisions (which listings, which columns, and why).
 5. Read [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): it applies those decisions and fits a first model, a linear regression and a decision tree, whose errors every later model has to beat.
 6. Read [`01_other_models.ipynb`](01_other_models.ipynb): a baseline that knows the area, and four families of models (decision trees, k-nearest neighbours, random forests and XGBoost), each at several settings, measured on the first model's test set.
-7. Read [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb): what choosing a model by its test error does to that error, and how to choose with a validation set and with cross-validation, keeping the test set for one final measure.
+7. Read [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb): how to choose a model with a validation set and with cross-validation, and how far to trust that choice, keeping the test set for one final measure.
 8. Continue with the steps of the [work plan](WORK_PLAN.md), which says what each step asks and when it opens.
 
 > [!NOTE]

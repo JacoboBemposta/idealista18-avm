@@ -18,7 +18,7 @@ The steps of this project for the group that builds it during the 2026/27 academ
 | 21 Dec – 7 Jan | 4 · Searching hyperparameters | Opens on Mon 21 Dec |
 | 21 Dec – 7 Jan | 5 · Splitting by time | Opens on Mon 21 Dec |
 
-Steps 2 and 3 were published ahead of their week, and their solutions are in the repository. Steps 4 and 5 run over Christmas, and their solutions come on Fri 8 Jan. After step 5 there are no new steps until February.
+Steps 2 and 3 were published ahead of their week, and their solutions are in the repository. Step 3 has changed since it was published, its specification and its solution: the effect of choosing is now measured on the validation set, so that the test set is used only once, at the end; the closest settings are compared fold by fold; and step 2's best model is among the candidates. A notebook that answers the first version is still valid. Steps 4 and 5 run over Christmas, and their solutions come on Fri 8 Jan. After step 5 there are no new steps until February.
 
 ## Step 2 · Other models
 
@@ -72,21 +72,21 @@ Step 2 chose the best setting of each family, and the best model of all, by thei
 
 A notebook, `02_choosing_without_the_test_set.ipynb`, that:
 
-- measures what choosing on the test set does to the winner's test error. One way is to cut the test set at random into a part to choose on and a part to measure the winner on, repeat the cut many times, and try parts to choose on of several sizes, from about a hundred homes to half the test set;
-- chooses among about a dozen of your settings of step 2, first with a validation set taken from the training listings, then with five-fold cross-validation on the training listings;
-- reports each setting's mean cross-validated error and its spread from one fold to another, and says which differences between settings are larger than that spread;
+- chooses among about a dozen of your settings of step 2, the best of each family among them, first with a validation set taken from the training listings, then with five-fold cross-validation on the training listings;
+- measures how far to trust the choice made on the validation set: how much higher the winner's error is on homes that played no part in choosing it, and how often another setting does better there. One way is to cut the validation set at random into two halves, choose on one and measure the winner on the other, and average the result over many cuts. This step first asked for this measurement on the test set, which is also valid;
+- reports each setting's mean cross-validated error and its spread from one fold to another, then compares the closest settings fold by fold, and says which differences hold in every fold;
 - fits the chosen setting on all the training listings and measures it on the test set, once.
 
 ### Done when
 
-- [ ] The test set is used once, at the end, for the chosen setting, apart from the measurement of what choosing on it does.
-- [ ] The text says what choosing on the test set did to the numbers of step 2, from a measurement.
-- [ ] The cross-validation table gives each setting's mean error and spread, and the text says which differences the spread supports.
+- [ ] The test set is used once, at the end, for the chosen setting. If you measured the effect of choosing on it too, that is fine.
+- [ ] The text says, from a measurement, how optimistic the winner's error is and how often the choice is wrong.
+- [ ] The cross-validation table gives each setting's mean error and spread, and the text says which differences between the closest settings hold fold by fold.
 - [ ] The notebook runs from top to bottom.
 
 ### Study first
 
-[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebooks 11 and 14: [validation and model selection](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb) and [cross-validation and hyperparameter search](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/cross_validation_and_search.ipynb), its part on cross-validation.
+[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 11: [validation and model selection](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb), which includes cross-validation.
 
 ### Pull request (voluntary, for feedback)
 
