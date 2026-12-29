@@ -4,7 +4,7 @@ The steps of this project for the group that builds it during the 2026/27 academ
 
 ## How to work on a step
 
-1. Bring the latest version of this repository into your fork, so that you start from the solution of the step before ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#keeping-your-fork-up-to-date)).
+1. Bring the latest version of this repository into your fork, so that you start from the solution of the step before ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#keeping-your-fork-up-to-date)). If the step you are doing is already solved, its file holds the solution: write your own version in its place, since the feedback is on your work.
 2. Create a branch for the step, such as `step-2`, and work on it there. Your fork's `main` then stays a copy of this repository.
 3. If you want feedback, open a pull request from that branch with only that step's files ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#contributing-with-a-pull-request)). Its description says which step it answers and what you are unsure of. Translations, notes and other files of your own stay in your fork. A pull request is voluntary, and it receives feedback.
 
@@ -96,7 +96,7 @@ From a branch of its own, such as `step-3`, with only `02_choosing_without_the_t
 
 ### Why
 
-Step 3 chose among about a dozen settings written by hand. Cross-validation compares the settings it is given, and says nothing about those nobody wrote down. scikit-learn can also produce the settings, by combining values or by drawing them at random, and measure each one by cross-validation. Does such a search find something better than your choice of step 3? And is the difference worth the time it takes?
+You have already tuned hyperparameters by hand: in step 2 you tried several values of each setting, and in step 3 you chose among about a dozen of the results. Cross-validation compares the settings it is given, and says nothing about those nobody wrote down. scikit-learn can also produce the settings, by combining values or by drawing them at random, and measure each one by cross-validation. Does such a search find something better than your choice of step 3? And is the difference worth the time it takes?
 
 ### You start from
 
