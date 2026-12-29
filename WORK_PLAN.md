@@ -15,10 +15,10 @@ The steps of this project for the group that builds it during the 2026/27 academ
 | 23 Nov – 6 Dec | 1 · A first model | Solved in [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb) |
 | 7–13 Dec | 2 · Other models | [Open](#step-2--other-models), solved in [`01_other_models.ipynb`](01_other_models.ipynb) |
 | 7–13 Dec | 3 · Choosing without the test set | [Open](#step-3--choosing-without-the-test-set), solved in [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb) |
-| 21 Dec – 7 Jan | 4 · Searching hyperparameters | Opens on Mon 21 Dec |
-| 21 Dec – 7 Jan | 5 · Splitting by time | Opens on Mon 21 Dec |
+| 28 Dec – 14 Jan | 4 · Searching hyperparameters | [Open](#step-4--searching-hyperparameters) |
+| 28 Dec – 14 Jan | 5 · Splitting by time | [Open](#step-5--splitting-by-time) |
 
-Steps 2 and 3 were published ahead of their week, and their solutions are in the repository. Step 3 has changed since it was published, its specification and its solution: the effect of choosing is now measured on the validation set, so that the test set is used only once, at the end; the closest settings are compared fold by fold; and step 2's best model is among the candidates. A notebook that answers the first version is still valid. Steps 4 and 5 run over Christmas, and their solutions come on Fri 8 Jan. After step 5 there are no new steps until February.
+Steps 2 and 3 were published ahead of their week, and their solutions are in the repository. Step 3 has changed since it was published, its specification and its solution: the effect of choosing is now measured on the validation set, so that the test set is used only once, at the end; the closest settings are compared fold by fold; and step 2's best model is among the candidates. A notebook that answers the first version is still valid. Steps 4 and 5 open together, and their solutions come on Fri 15 Jan. After step 5 there are no new steps until February.
 
 ## Step 2 · Other models
 
@@ -91,3 +91,81 @@ A notebook, `02_choosing_without_the_test_set.ipynb`, that:
 ### Pull request (voluntary, for feedback)
 
 From a branch of its own, such as `step-3`, with only `02_choosing_without_the_test_set.ipynb`. Its description says that it answers step 3, and what you are unsure of.
+
+## Step 4 · Searching hyperparameters
+
+### Why
+
+Step 3 chose among about a dozen settings written by hand. Cross-validation compares the settings it is given, and says nothing about those nobody wrote down. scikit-learn can also produce the settings, by combining values or by drawing them at random, and measure each one by cross-validation. Does such a search find something better than your choice of step 3? And is the difference worth the time it takes?
+
+### You start from
+
+- Your notebook of step 3, or its solution, `02_choosing_without_the_test_set.ipynb`.
+- The same listings, columns and test set as the first model, and the five folds of step 3: `KFold(n_splits=5, shuffle=True, random_state=42)` on the training listings.
+
+### Build
+
+A notebook, `03_searching_hyperparameters.ipynb`, that:
+
+- searches k-nearest neighbours with `GridSearchCV`, over a pipeline that includes the scaler: the number of neighbours, combined with at least one more of its settings;
+- searches random forests or XGBoost with `RandomizedSearchCV`, over at least three settings at once. Each is drawn from a range that includes the best value found so far, or the library's default if you haven't tried that setting yet;
+- works out what each search costs before running it: the time to fit one setting and measure it on one fold, times the number of combinations, times the number of folds. If that is too long for your computer, try fewer combinations, use three folds, or search on a sample of the training listings, and say what you did;
+- reads the table of every combination (`cv_results_`), not only the best one: which settings change the error, which hardly do, and whether the best value of any of them is at the edge of its range. If it is, and the setting can go further, it searches again in that direction. For the random search, where all the settings change at once, a figure of the error against each setting helps;
+- compares the best setting of the two searches with your choice of step 3 fold by fold, both measured on the five folds of step 3 with all the training listings, whatever the search used;
+- chooses one of the two from that comparison, and says why. Then it fits it on all the training listings and measures it on the test set, once.
+
+### Done when
+
+- [ ] The scaler is part of the pipeline that is searched.
+- [ ] A table or a figure shows the cross-validated error of the combinations tried, and the text says from it which settings matter.
+- [ ] No best value is at the edge of its range, or the text says why the search stopped there.
+- [ ] The text says what each search cost, in trainings and in time, how much the best setting of the two improves on the choice of step 3, and whether it does so in every fold.
+- [ ] The test set is used once, at the end, for the chosen setting.
+- [ ] The notebook runs from top to bottom.
+
+### Study first
+
+[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 14: [hyperparameter search](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/hyperparameter_search.ipynb), which includes searching a pipeline and what to do when cross-validation is too expensive.
+
+### Pull request (voluntary, for feedback)
+
+From a branch of its own, such as `step-4`, with only `03_searching_hyperparameters.ipynb`. Its description says that it answers step 4, and what you are unsure of.
+
+## Step 5 · Splitting by time
+
+### Why
+
+A valuation model is fitted with the listings known on one day, and prices homes that are listed later. Since the first model, the test set has been a fifth of the listings, drawn at random from the whole of 2018. Is the error measured on it the error the model would have in use?
+
+### You start from
+
+- Your notebooks of steps 3 and 4. If you haven't done step 4, the settings of step 3 are enough.
+- The same listings, priced from the same four columns. The other columns of the table can help you study the listings, but no model learns from them. One of them, `period`, is the quarter in which each listing was extracted, from `201803`, the first quarter of 2018, to `201812`, the last.
+
+### Build
+
+A notebook, `04_splitting_by_time.ipynb`, that:
+
+- shows how many listings each quarter has, and how the median price per square metre changes from one quarter to the next;
+- splits the listings by quarter: the first two to fit, the third to validate and the last one to test. The text says what each part stands for in the life of a model in use;
+- chooses again, on the third quarter, among your candidates of step 3 and the best setting of step 4;
+- fits the chosen setting on the first three quarters and measures it on the last one, once;
+- compares the result with your last choice on the random split, that of step 4 or step 3: whether the same setting is chosen, and how far apart the errors of the setting chosen here are on the two test sets. If it isn't your choice on the random split, fit it and measure it there too;
+- looks for the reasons for the difference, if there is one. What could a model learn from the training listings of the random split that it wouldn't know on the day it prices a home? The model also learns from fewer listings in the split by time: find out how much that explains, by fitting on the same number of listings in both splits.
+
+### Done when
+
+- [ ] In the split by time, no model is fitted on listings later than the ones that measure it.
+- [ ] The last quarter is used once, at the end, for the chosen setting, apart from the measurements that look for the reasons for the difference.
+- [ ] The text says, from the tables' numbers, whether the choice and the error change with the split.
+- [ ] The text says how much of the difference, if there is one, the number of listings explains, and tests at least one other possible reason with a measurement on these listings.
+- [ ] The notebook runs from top to bottom.
+
+### Study first
+
+- [Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 15: [data leakage](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/data_leakage.ipynb), and the last section of notebook 11, [folds that match the problem](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb#folds-that-match-the-problem).
+- [Splitting by time](https://github.com/avidaldo/king-county/blob/master/03-temporal_leakage.ipynb), in the King County worked example: the same question on another city's house sales.
+
+### Pull request (voluntary, for feedback)
+
+From a branch of its own, such as `step-5`, with only `04_splitting_by_time.ipynb`. Its description says that it answers step 5, and what you are unsure of.
