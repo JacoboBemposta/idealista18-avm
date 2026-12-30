@@ -1,4 +1,4 @@
-# What build_dataset.py and the notebooks need. Add the libraries your own code uses.
+# Lo que necesitan build_dataset.py y los notebooks. Añade las bibliotecas que use tu propio código.
 numpy>=2.0
 pandas>=3.0
 pyarrow>=15

@@ -1,39 +1,39 @@
 # idealista18-avm
 
-An automated valuation model (AVM) estimates the market value of a property. Banks, property portals and appraisers use them every day, and an estimate is only useful if it is clear how far it can be trusted. This project builds an AVM for homes for sale on real 2018 listings (the adverts of a property portal, each with its asking price) from Madrid, Barcelona and Valencia.
+Un modelo de valoración automatizada (AVM, *automated valuation model*) estima el valor de mercado de un inmueble. Los bancos, los portales inmobiliarios y los tasadores los usan a diario, y una estimación solo es útil si queda claro hasta dónde se puede confiar en ella. Este proyecto construye un AVM para viviendas en venta con anuncios reales de 2018 (los de un portal inmobiliario, cada uno con su precio pedido) de Madrid, Barcelona y Valencia.
 
-## Getting started
+## Primeros pasos
 
-1. Fork this repository and clone your fork.
-2. Install the dependencies in `requirements.txt` (`pip install -r requirements.txt`, or uv or conda), and add the ones your own code uses.
-3. Build the table the project starts from, `data/idealista18_listings.parquet`, from the root of the repository:
+1. Haz un fork de este repositorio y clona tu fork.
+2. Instala las dependencias de `requirements.txt` (`pip install -r requirements.txt`, o con uv o conda), y añade las que use tu propio código.
+3. Construye la tabla de la que parte el proyecto, `data/idealista18_listings.parquet`, desde la raíz del repositorio:
 
    ```bash
    python build_dataset.py
    ```
 
-   The first run downloads the source data, about 14 MB, which can take a few minutes; later runs take less than a minute. The script says what it is doing at each step. `data/` is not versioned: each clone builds its own.
-4. Read [`00a_exploring_the_listings.ipynb`](00a_exploring_the_listings.ipynb): the exploration of the table behind the first model's decisions (which listings, which columns, and why).
-5. Read [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): it applies those decisions and fits a first model, a linear regression and a decision tree, whose errors every later model has to beat.
-6. Read [`01_other_models.ipynb`](01_other_models.ipynb): a baseline that knows the area, and four families of models (decision trees, k-nearest neighbours, random forests and XGBoost), each at several settings, measured on the first model's test set.
-7. Read [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb): how to choose a model with a validation set and with cross-validation, and how far to trust that choice, keeping the test set for one final measure.
-8. Continue with the steps of the [work plan](WORK_PLAN.md), which says what each step asks and when it opens.
+   La primera ejecución descarga los datos de origen, unos 14 MB, lo que puede tardar unos minutos; las siguientes tardan menos de un minuto. El script indica qué está haciendo en cada paso. `data/` no se versiona: cada clon construye la suya.
+4. Lee [`00a_exploring_the_listings.ipynb`](00a_exploring_the_listings.ipynb): la exploración de la tabla que respalda las decisiones del primer modelo (qué anuncios, qué columnas y por qué).
+5. Lee [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb): aplica esas decisiones y ajusta un primer modelo, una regresión lineal y un árbol de decisión, cuyos errores tiene que superar todo modelo posterior.
+6. Lee [`01_other_models.ipynb`](01_other_models.ipynb): una referencia que conoce la superficie y cuatro familias de modelos (árboles de decisión, k vecinos más cercanos, bosques aleatorios y XGBoost), cada una con varios ajustes, medidas en el conjunto de prueba del primer modelo.
+7. Lee [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb): cómo elegir un modelo con un conjunto de validación y con validación cruzada, y hasta dónde fiarse de esa elección, reservando el conjunto de prueba para una única medida final.
+8. Continúa con los pasos del [plan de trabajo](WORK_PLAN.md), que dice qué pide cada paso y cuándo se abre.
 
 > [!NOTE]
-> **Optional reading: how the table is built.** [Building the dataset](docs/building-the-dataset/README.md) explains, in two notebooks, what `build_dataset.py` does and why: reading R data files, decoding columns, adding each listing's neighbourhood, checking the data's quality. It is data engineering rather than machine learning: the project starts from the table the script builds, and working on it doesn't require reading this.
+> **Lectura opcional: cómo se construye la tabla.** [Construir el conjunto de datos](docs/building-the-dataset/README.md) explica, en dos notebooks, qué hace `build_dataset.py` y por qué: leer archivos de datos de R, descodificar columnas, añadir el barrio de cada anuncio y comprobar la calidad de los datos. Es ingeniería de datos más que aprendizaje automático: el proyecto parte de la tabla que construye el script, y trabajar en él no exige leer esto.
 
-The project's documentation is in [`docs/`](docs/README.md).
+La documentación del proyecto está en [`docs/`](docs/README.md).
 
-## Data and licence
+## Datos y licencia
 
-The source is [idealista18](https://github.com/paezha/idealista18) (Rey-Blanco, Arbués, López & Páez, 2024, *Environment and Planning B*, [doi:10.1177/23998083241242844](https://doi.org/10.1177/23998083241242844)): the sale listings of the idealista portal in Madrid, Barcelona and Valencia during 2018, extracted once per quarter. It holds 189,923 rows, each a listing as one extraction found it: 94,815 in Madrid, 61,486 in Barcelona and 33,622 in Valencia. Each has its asking price, floor area, rooms and bathrooms, amenities, construction year, data from the Spanish cadastre, coordinates, the distances to the city centre, the nearest metro station and a main street, its neighbourhood, and its quarter.
+La fuente es [idealista18](https://github.com/paezha/idealista18) (Rey-Blanco, Arbués, López y Páez, 2024, *Environment and Planning B*, [doi:10.1177/23998083241242844](https://doi.org/10.1177/23998083241242844)): los anuncios de venta del portal idealista en Madrid, Barcelona y Valencia durante 2018, extraídos una vez por trimestre. Contiene 189.923 filas, cada una un anuncio tal como lo encontró una extracción: 94.815 en Madrid, 61.486 en Barcelona y 33.622 en Valencia. Cada una tiene su precio pedido, superficie, habitaciones y baños, equipamientos, año de construcción, datos del catastro español, coordenadas, las distancias al centro de la ciudad, a la estación de metro más cercana y a una calle principal, su barrio y su trimestre.
 
-The working table, `data/idealista18_listings.parquet`, is built from the source by `build_dataset.py`, which also writes a report of what the data-quality checks found ([Building the dataset](docs/building-the-dataset/README.md) explains each step). The table is not cleaned for modelling: which columns and rows a model may use is a decision of the project, to justify.
+La tabla de trabajo, `data/idealista18_listings.parquet`, la construye a partir de la fuente `build_dataset.py`, que también escribe un informe de lo que encontraron las comprobaciones de calidad de los datos ([Construir el conjunto de datos](docs/building-the-dataset/README.md) explica cada paso). La tabla no está limpia para modelar: qué columnas y filas puede usar un modelo es una decisión del proyecto, que hay que justificar.
 
-What the data is and isn't:
+Qué son los datos y qué no son:
 
-- **Asking prices, not sale prices.** A model trained on them estimates what a seller asks.
-- **Anonymised on purpose.** Before publishing, the source's authors multiplied every price by a random factor between 0.975 and 1.025 and rounded it to €1,000, and moved every location 30 to 60 m in a random direction. No model can recover that noise, so it sets a floor under the error any estimate can reach.
-- **Licensed [ODbL v1.0](https://opendatacommons.org/licenses/odbl/1-0/).** It may be used, shared and adapted, citing the source above; a database derived from it and published must stay under the same licence.
+- **Precios pedidos, no precios de venta.** Un modelo entrenado con ellos estima lo que pide un vendedor.
+- **Anonimizados a propósito.** Antes de publicarlos, los autores de la fuente multiplicaron cada precio por un factor aleatorio entre 0,975 y 1,025 y lo redondearon a 1.000 €, y movieron cada ubicación de 30 a 60 m en una dirección aleatoria. Ningún modelo puede recuperar ese ruido, así que fija un mínimo para el error que puede alcanzar cualquier estimación.
+- **Con licencia [ODbL v1.0](https://opendatacommons.org/licenses/odbl/1-0/).** Se pueden usar, compartir y adaptar, citando la fuente anterior; una base de datos derivada de ellos y publicada debe mantener la misma licencia.
 
-This repository stores no data: `build_dataset.py` downloads the source and builds the table on your machine. It is not affiliated with or endorsed by idealista.
+Este repositorio no almacena datos: `build_dataset.py` descarga la fuente y construye la tabla en tu equipo. No está afiliado a idealista ni cuenta con su respaldo.

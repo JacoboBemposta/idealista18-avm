@@ -1,171 +1,171 @@
-# Work plan, 2026/27 group
+# Plan de trabajo, grupo 2026/27
 
-The steps of this project for the group that builds it during the 2026/27 academic year: the week of each step, and what each step asks once it opens. The weeks are estimates, not deadlines. Each week's work is also presented in the weekly session and in the forum post after it.
+Los pasos de este proyecto para el grupo que lo construye durante el curso 2026/27: la semana de cada paso y qué pide cada uno cuando se abre. Las semanas son estimaciones, no plazos. El trabajo de cada semana también se presenta en la sesión semanal y en el mensaje del foro posterior.
 
-## How to work on a step
+## Cómo trabajar en un paso
 
-1. Bring the latest version of this repository into your fork, so that you start from the solution of the step before ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#keeping-your-fork-up-to-date)). If the step you are doing is already solved, its file holds the solution: write your own version in its place, since the feedback is on your work.
-2. Create a branch for the step, such as `step-2`, and work on it there. Your fork's `main` then stays a copy of this repository.
-3. If you want feedback, open a pull request from that branch with only that step's files ([how](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#contributing-with-a-pull-request)). Its description says which step it answers and what you are unsure of. Translations, notes and other files of your own stay in your fork. A pull request is voluntary, and it receives feedback.
+1. Trae la última versión de este repositorio a tu fork, para partir de la solución del paso anterior ([cómo](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#keeping-your-fork-up-to-date)). Si el paso que haces ya está resuelto, su archivo contiene la solución: escribe tu propia versión en su lugar, porque los comentarios son sobre tu trabajo.
+2. Crea una rama para el paso, como `step-2`, y trabaja en ella. Así el `main` de tu fork sigue siendo una copia de este repositorio.
+3. Si quieres recibir comentarios, abre una pull request desde esa rama solo con los archivos de ese paso ([cómo](https://github.com/avidaldo/ai/blob/main/pia/setup/git_github.md#contributing-with-a-pull-request)). Su descripción dice a qué paso responde y de qué no estás seguro. Las traducciones, los apuntes y otros archivos propios se quedan en tu fork. La pull request es voluntaria, y recibe comentarios.
 
-## Term 1
+## Primer trimestre
 
-| Week | Step | State |
+| Semana | Paso | Estado |
 | --- | --- | --- |
-| 23 Nov – 6 Dec | 1 · A first model | Solved in [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb) |
-| 7–13 Dec | 2 · Other models | [Open](#step-2--other-models), solved in [`01_other_models.ipynb`](01_other_models.ipynb) |
-| 7–13 Dec | 3 · Choosing without the test set | [Open](#step-3--choosing-without-the-test-set), solved in [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb) |
-| 28 Dec – 14 Jan | 4 · Searching hyperparameters | [Open](#step-4--searching-hyperparameters) |
-| 28 Dec – 14 Jan | 5 · Splitting by time | [Open](#step-5--splitting-by-time) |
+| 23 nov – 6 dic | 1 · Un primer modelo | Resuelto en [`00b_a_first_model.ipynb`](00b_a_first_model.ipynb) |
+| 7–13 dic | 2 · Otros modelos | [Abierto](#paso-2--otros-modelos), resuelto en [`01_other_models.ipynb`](01_other_models.ipynb) |
+| 7–13 dic | 3 · Elegir sin el conjunto de prueba | [Abierto](#paso-3--elegir-sin-el-conjunto-de-prueba), resuelto en [`02_choosing_without_the_test_set.ipynb`](02_choosing_without_the_test_set.ipynb) |
+| 28 dic – 14 ene | 4 · Buscar hiperparámetros | [Abierto](#paso-4--buscar-hiperparámetros) |
+| 28 dic – 14 ene | 5 · Dividir por tiempo | [Abierto](#paso-5--dividir-por-tiempo) |
 
-Steps 2 and 3 were published ahead of their week, and their solutions are in the repository. Step 3 has changed since it was published, its specification and its solution: the effect of choosing is now measured on the validation set, so that the test set is used only once, at the end; the closest settings are compared fold by fold; and step 2's best model is among the candidates. A notebook that answers the first version is still valid. Steps 4 and 5 open together, and their solutions come on Fri 15 Jan. After step 5 there are no new steps until February.
+Los pasos 2 y 3 se publicaron antes de su semana, y sus soluciones están en el repositorio. El paso 3 ha cambiado desde que se publicó, tanto su enunciado como su solución: el efecto de elegir se mide ahora en el conjunto de validación, para que el de prueba se use una sola vez, al final; los ajustes más cercanos se comparan pliegue a pliegue; y el mejor modelo del paso 2 está entre los candidatos. Un notebook que responda a la primera versión sigue siendo válido. Los pasos 4 y 5 se abren a la vez, y sus soluciones llegan el viernes 15 de enero. Después del paso 5 no hay pasos nuevos hasta febrero.
 
-## Step 2 · Other models
+## Paso 2 · Otros modelos
 
-### Why
+### Por qué
 
-The first model tried two models, each with its default settings. Other families of models, and other settings of each, may price homes better. Before anything else changes, find out how far the models alone can go with the same four columns.
+El primer modelo probó dos modelos, cada uno con sus ajustes por defecto. Otras familias de modelos, y otros ajustes de cada una, pueden valorar mejor las viviendas. Antes de cambiar nada más, averigua hasta dónde pueden llegar los modelos por sí solos con las mismas cuatro columnas.
 
-### You start from
+### De qué partes
 
-- `00b_a_first_model.ipynb`: yours, or the solution that comes with this step.
-- The same listings, columns and test set as the first model: Madrid's listings without the one 415 km from the centre; `built_area_m2`, `bedrooms`, `bathrooms` and `dist_city_centre_km`; `train_test_split(test_size=0.2, random_state=42)`.
+- `00b_a_first_model.ipynb`: el tuyo, o la solución que viene con este paso.
+- Los mismos anuncios, columnas y conjunto de prueba que el primer modelo: los anuncios de Madrid sin el que está a 415 km del centro; `built_area_m2`, `bedrooms`, `bathrooms` y `dist_city_centre_km`; `train_test_split(test_size=0.2, random_state=42)`.
 
-### Build
+### Qué construir
 
-A notebook, `01_other_models.ipynb`, that:
+Un notebook, `01_other_models.ipynb`, que:
 
-- adds a baseline that knows the area: the median price per square metre of the training listings, times each home's area;
-- tries decision trees limited in depth, k-nearest neighbours (with the columns scaled, inside a pipeline), random forests and gradient boosting with XGBoost, each over a range of values of its main settings wide enough to show where the test error turns up or levels off;
-- measures every model by its mean absolute error on the training set and on the test set;
-- ends with a table of the best setting of each family, next to the first model's two models and the baseline.
+- añada una referencia que conozca la superficie: la mediana del precio por metro cuadrado de los anuncios de entrenamiento, multiplicada por la superficie de cada vivienda;
+- pruebe árboles de decisión de profundidad limitada, k vecinos más cercanos (con las columnas escaladas, dentro de un pipeline), bosques aleatorios y *gradient boosting* con XGBoost, cada uno con un rango de valores de sus ajustes principales lo bastante amplio para mostrar dónde el error de prueba vuelve a subir o se estabiliza;
+- mida cada modelo por su error absoluto medio en el conjunto de entrenamiento y en el de prueba;
+- termine con una tabla del mejor ajuste de cada familia, junto a los dos modelos del primer modelo y la referencia.
 
-Add to `requirements.txt` the libraries you use that aren't in it yet, such as XGBoost.
+Añade a `requirements.txt` las bibliotecas que uses y que aún no estén, como XGBoost.
 
-### Done when
+### Está terminado cuando
 
-- [ ] The notebook runs from top to bottom on the table that `build_dataset.py` builds.
-- [ ] Every model is measured on the same test set as the first model.
-- [ ] For each family, a table shows the training and test errors of each setting, and the text says, from the table's numbers, what changes as the setting grows.
-- [ ] The last table compares the best of each family with the first model's two models and the baseline.
+- [ ] El notebook se ejecuta de principio a fin con la tabla que construye `build_dataset.py`.
+- [ ] Todos los modelos se miden en el mismo conjunto de prueba que el primer modelo.
+- [ ] Para cada familia, una tabla muestra los errores de entrenamiento y de prueba de cada ajuste, y el texto dice, a partir de los números de la tabla, qué cambia al aumentar el ajuste.
+- [ ] La última tabla compara el mejor de cada familia con los dos modelos del primer modelo y la referencia.
 
-### Study first
+### Estudia antes
 
-[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebooks 5 to 7 and 9: [random forests](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/random_forests.ipynb), [gradient boosting](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/gradient_boosting.ipynb), [XGBoost](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/xgboost.ipynb) and [k-nearest neighbours](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/neighbours/knn.ipynb).
+[Aprendizaje supervisado](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebooks 5 a 7 y 9: [bosques aleatorios](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/random_forests.ipynb), [gradient boosting](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/gradient_boosting.ipynb), [XGBoost](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/tree-based/xgboost.ipynb) y [k vecinos más cercanos](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/algorithms/neighbours/knn.ipynb).
 
-### Pull request (voluntary, for feedback)
+### Pull request (voluntaria, para recibir comentarios)
 
-From a branch of its own, such as `step-2`, with only `01_other_models.ipynb` and, if you changed it, `requirements.txt`. Its description says that it answers step 2, and what you are unsure of.
+Desde una rama propia, como `step-2`, solo con `01_other_models.ipynb` y, si lo cambiaste, `requirements.txt`. Su descripción dice que responde al paso 2 y de qué no estás seguro.
 
-## Step 3 · Choosing without the test set
+## Paso 3 · Elegir sin el conjunto de prueba
 
-### Why
+### Por qué
 
-Step 2 chose the best setting of each family, and the best model of all, by their errors on the test set. The test set is there to say how the chosen model will do on homes it has never seen. Once it has been used to choose, does its number still say that? And how else can a model be chosen?
+El paso 2 eligió el mejor ajuste de cada familia, y el mejor modelo de todos, por sus errores en el conjunto de prueba. El conjunto de prueba está para decir cómo le irá al modelo elegido con viviendas que nunca ha visto. Una vez usado para elegir, ¿su número sigue diciendo eso? ¿Y de qué otra forma se puede elegir un modelo?
 
-### You start from
+### De qué partes
 
-- Your notebook of step 2, or its solution, `01_other_models.ipynb`.
-- The same listings, columns and test set as the first model.
+- Tu notebook del paso 2, o su solución, `01_other_models.ipynb`.
+- Los mismos anuncios, columnas y conjunto de prueba que el primer modelo.
 
-### Build
+### Qué construir
 
-A notebook, `02_choosing_without_the_test_set.ipynb`, that:
+Un notebook, `02_choosing_without_the_test_set.ipynb`, que:
 
-- chooses among about a dozen of your settings of step 2, the best of each family among them, first with a validation set taken from the training listings, then with five-fold cross-validation on the training listings;
-- measures how far to trust the choice made on the validation set: how much higher the winner's error is on homes that played no part in choosing it, and how often another setting does better there. One way is to cut the validation set at random into two halves, choose on one and measure the winner on the other, and average the result over many cuts. This step first asked for this measurement on the test set, which is also valid;
-- reports each setting's mean cross-validated error and its spread from one fold to another, then compares the closest settings fold by fold, and says which differences hold in every fold;
-- fits the chosen setting on all the training listings and measures it on the test set, once.
+- elija entre alrededor de una docena de tus ajustes del paso 2, con el mejor de cada familia entre ellos, primero con un conjunto de validación tomado de los anuncios de entrenamiento y después con validación cruzada de cinco pliegues sobre los anuncios de entrenamiento;
+- mida hasta dónde fiarse de la elección hecha con el conjunto de validación: cuánto mayor es el error del ganador en viviendas que no intervinieron en elegirlo, y con qué frecuencia otro ajuste lo hace mejor allí. Una forma es cortar el conjunto de validación al azar en dos mitades, elegir con una y medir al ganador en la otra, y promediar el resultado de muchos cortes. Este paso pedía al principio esta medida en el conjunto de prueba, lo que también es válido;
+- presente el error medio de validación cruzada de cada ajuste y su dispersión de un pliegue a otro, después compare los ajustes más cercanos pliegue a pliegue, y diga qué diferencias se mantienen en todos los pliegues;
+- ajuste la opción elegida con todos los anuncios de entrenamiento y la mida en el conjunto de prueba, una vez.
 
-### Done when
+### Está terminado cuando
 
-- [ ] The test set is used once, at the end, for the chosen setting. If you measured the effect of choosing on it too, that is fine.
-- [ ] The text says, from a measurement, how optimistic the winner's error is and how often the choice is wrong.
-- [ ] The cross-validation table gives each setting's mean error and spread, and the text says which differences between the closest settings hold fold by fold.
-- [ ] The notebook runs from top to bottom.
+- [ ] El conjunto de prueba se usa una vez, al final, para el ajuste elegido. Si además mediste en él el efecto de elegir, está bien.
+- [ ] El texto dice, a partir de una medición, cuánto de optimista es el error del ganador y con qué frecuencia la elección es errónea.
+- [ ] La tabla de validación cruzada da el error medio y la dispersión de cada ajuste, y el texto dice qué diferencias entre los ajustes más cercanos se mantienen pliegue a pliegue.
+- [ ] El notebook se ejecuta de principio a fin.
 
-### Study first
+### Estudia antes
 
-[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 11: [validation and model selection](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb), which includes cross-validation.
+[Aprendizaje supervisado](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 11: [validación y selección de modelos](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb), que incluye la validación cruzada.
 
-### Pull request (voluntary, for feedback)
+### Pull request (voluntaria, para recibir comentarios)
 
-From a branch of its own, such as `step-3`, with only `02_choosing_without_the_test_set.ipynb`. Its description says that it answers step 3, and what you are unsure of.
+Desde una rama propia, como `step-3`, solo con `02_choosing_without_the_test_set.ipynb`. Su descripción dice que responde al paso 3 y de qué no estás seguro.
 
-## Step 4 · Searching hyperparameters
+## Paso 4 · Buscar hiperparámetros
 
-### Why
+### Por qué
 
-You have already tuned hyperparameters by hand: in step 2 you tried several values of each setting, and in step 3 you chose among about a dozen of the results. Cross-validation compares the settings it is given, and says nothing about those nobody wrote down. scikit-learn can also produce the settings, by combining values or by drawing them at random, and measure each one by cross-validation. Does such a search find something better than your choice of step 3? And is the difference worth the time it takes?
+Ya has ajustado hiperparámetros a mano: en el paso 2 probaste varios valores de cada ajuste, y en el paso 3 elegiste entre alrededor de una docena de los resultados. La validación cruzada compara los ajustes que se le dan, y no dice nada de los que nadie escribió. scikit-learn también puede generar los ajustes, combinando valores o sorteándolos al azar, y medir cada uno con validación cruzada. ¿Encuentra una búsqueda así algo mejor que tu elección del paso 3? ¿Y compensa la diferencia el tiempo que cuesta?
 
-### You start from
+### De qué partes
 
-- Your notebook of step 3, or its solution, `02_choosing_without_the_test_set.ipynb`.
-- The same listings, columns and test set as the first model, and the five folds of step 3: `KFold(n_splits=5, shuffle=True, random_state=42)` on the training listings.
+- Tu notebook del paso 3, o su solución, `02_choosing_without_the_test_set.ipynb`.
+- Los mismos anuncios, columnas y conjunto de prueba que el primer modelo, y los cinco pliegues del paso 3: `KFold(n_splits=5, shuffle=True, random_state=42)` sobre los anuncios de entrenamiento.
 
-### Build
+### Qué construir
 
-A notebook, `03_searching_hyperparameters.ipynb`, that:
+Un notebook, `03_searching_hyperparameters.ipynb`, que:
 
-- searches k-nearest neighbours with `GridSearchCV`, over a pipeline that includes the scaler: the number of neighbours, combined with at least one more of its settings;
-- searches random forests or XGBoost with `RandomizedSearchCV`, over at least three settings at once. Each is drawn from a range that includes the best value found so far, or the library's default if you haven't tried that setting yet;
-- works out what each search costs before running it: the time to fit one setting and measure it on one fold, times the number of combinations, times the number of folds. If that is too long for your computer, try fewer combinations, use three folds, or search on a sample of the training listings, and say what you did;
-- reads the table of every combination (`cv_results_`), not only the best one: which settings change the error, which hardly do, and whether the best value of any of them is at the edge of its range. If it is, and the setting can go further, it searches again in that direction. For the random search, where all the settings change at once, a figure of the error against each setting helps;
-- compares the best setting of the two searches with your choice of step 3 fold by fold, both measured on the five folds of step 3 with all the training listings, whatever the search used;
-- chooses one of the two from that comparison, and says why. Then it fits it on all the training listings and measures it on the test set, once.
+- busque en k vecinos más cercanos con `GridSearchCV`, sobre un pipeline que incluya el escalador: el número de vecinos, combinado con al menos otro de sus ajustes;
+- busque en bosques aleatorios o XGBoost con `RandomizedSearchCV`, sobre al menos tres ajustes a la vez. Cada uno se sortea de un rango que incluya el mejor valor encontrado hasta ahora, o el valor por defecto de la biblioteca si aún no has probado ese ajuste;
+- calcule lo que cuesta cada búsqueda antes de ejecutarla: el tiempo de ajustar una configuración y medirla en un pliegue, por el número de combinaciones, por el número de pliegues. Si es demasiado para tu ordenador, prueba menos combinaciones, usa tres pliegues o busca con una muestra de los anuncios de entrenamiento, y di qué hiciste;
+- lea la tabla de todas las combinaciones (`cv_results_`), no solo la mejor: qué ajustes cambian el error, cuáles apenas lo hacen, y si el mejor valor de alguno está en el borde de su rango. Si lo está, y el ajuste puede ir más allá, busca de nuevo en esa dirección. En la búsqueda aleatoria, donde todos los ajustes cambian a la vez, ayuda una figura del error frente a cada ajuste;
+- compare el mejor ajuste de las dos búsquedas con tu elección del paso 3 pliegue a pliegue, ambos medidos en los cinco pliegues del paso 3 con todos los anuncios de entrenamiento, sea lo que sea lo que usó la búsqueda;
+- elija uno de los dos a partir de esa comparación, y diga por qué. Después lo ajusta con todos los anuncios de entrenamiento y lo mide en el conjunto de prueba, una vez.
 
-### Done when
+### Está terminado cuando
 
-- [ ] The scaler is part of the pipeline that is searched.
-- [ ] A table or a figure shows the cross-validated error of the combinations tried, and the text says from it which settings matter.
-- [ ] No best value is at the edge of its range, or the text says why the search stopped there.
-- [ ] The text says what each search cost, in trainings and in time, how much the best setting of the two improves on the choice of step 3, and whether it does so in every fold.
-- [ ] The test set is used once, at the end, for the chosen setting.
-- [ ] The notebook runs from top to bottom.
+- [ ] El escalador forma parte del pipeline en el que se busca.
+- [ ] Una tabla o una figura muestra el error de validación cruzada de las combinaciones probadas, y el texto dice a partir de ella qué ajustes importan.
+- [ ] Ningún mejor valor está en el borde de su rango, o el texto dice por qué la búsqueda se detuvo ahí.
+- [ ] El texto dice qué costó cada búsqueda, en entrenamientos y en tiempo, cuánto mejora el mejor ajuste de las dos a la elección del paso 3, y si lo hace en todos los pliegues.
+- [ ] El conjunto de prueba se usa una vez, al final, para el ajuste elegido.
+- [ ] El notebook se ejecuta de principio a fin.
 
-### Study first
+### Estudia antes
 
-[Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 14: [hyperparameter search](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/hyperparameter_search.ipynb), which includes searching a pipeline and what to do when cross-validation is too expensive.
+[Aprendizaje supervisado](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 14: [búsqueda de hiperparámetros](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/hyperparameter_search.ipynb), que incluye buscar en un pipeline y qué hacer cuando la validación cruzada es demasiado costosa.
 
-### Pull request (voluntary, for feedback)
+### Pull request (voluntaria, para recibir comentarios)
 
-From a branch of its own, such as `step-4`, with only `03_searching_hyperparameters.ipynb`. Its description says that it answers step 4, and what you are unsure of.
+Desde una rama propia, como `step-4`, solo con `03_searching_hyperparameters.ipynb`. Su descripción dice que responde al paso 4 y de qué no estás seguro.
 
-## Step 5 · Splitting by time
+## Paso 5 · Dividir por tiempo
 
-### Why
+### Por qué
 
-A valuation model is fitted with the listings known on one day, and prices homes that are listed later. Since the first model, the test set has been a fifth of the listings, drawn at random from the whole of 2018. Is the error measured on it the error the model would have in use?
+Un modelo de valoración se ajusta con los anuncios conocidos en una fecha, y valora viviendas que se anuncian después. Desde el primer modelo, el conjunto de prueba ha sido una quinta parte de los anuncios, sorteada al azar de todo 2018. ¿El error medido en él es el error que tendría el modelo en uso?
 
-### You start from
+### De qué partes
 
-- Your notebooks of steps 3 and 4. If you haven't done step 4, the settings of step 3 are enough.
-- The same listings, priced from the same four columns. The other columns of the table can help you study the listings, but no model learns from them. One of them, `period`, is the quarter in which each listing was extracted, from `201803`, the first quarter of 2018, to `201812`, the last.
+- Tus notebooks de los pasos 3 y 4. Si no has hecho el paso 4, bastan los ajustes del paso 3.
+- Los mismos anuncios, valorados con las mismas cuatro columnas. Las demás columnas de la tabla pueden ayudarte a estudiar los anuncios, pero ningún modelo aprende de ellas. Una de ellas, `period`, es el trimestre en el que se extrajo cada anuncio, de `201803`, el primer trimestre de 2018, a `201812`, el último.
 
-### Build
+### Qué construir
 
-A notebook, `04_splitting_by_time.ipynb`, that:
+Un notebook, `04_splitting_by_time.ipynb`, que:
 
-- shows how many listings each quarter has, and how the median price per square metre changes from one quarter to the next;
-- splits the listings by quarter: the first two to fit, the third to validate and the last one to test. The text says what each part stands for in the life of a model in use;
-- chooses again, on the third quarter, among your candidates of step 3 and the best setting of step 4;
-- fits the chosen setting on the first three quarters and measures it on the last one, once;
-- compares the result with your last choice on the random split, that of step 4 or step 3: whether the same setting is chosen, and how far apart the errors of the setting chosen here are on the two test sets. If it isn't your choice on the random split, fit it and measure it there too;
-- looks for the reasons for the difference, if there is one. What could a model learn from the training listings of the random split that it wouldn't know on the day it prices a home? The model also learns from fewer listings in the split by time: find out how much that explains, by fitting on the same number of listings in both splits.
+- muestre cuántos anuncios tiene cada trimestre y cómo cambia la mediana del precio por metro cuadrado de un trimestre al siguiente;
+- divida los anuncios por trimestre: los dos primeros para ajustar, el tercero para validar y el último para probar. El texto dice qué representa cada parte en la vida de un modelo en uso;
+- vuelva a elegir, en el tercer trimestre, entre tus candidatos del paso 3 y el mejor ajuste del paso 4;
+- ajuste la opción elegida con los tres primeros trimestres y la mida en el último, una vez;
+- compare el resultado con tu última elección en la división aleatoria, la del paso 4 o la del paso 3: si se elige el mismo ajuste, y cuánto se separan los errores del ajuste elegido aquí en los dos conjuntos de prueba. Si no es tu elección en la división aleatoria, ajústalo y mídelo también allí;
+- busque las razones de la diferencia, si la hay. ¿Qué podría aprender un modelo de los anuncios de entrenamiento de la división aleatoria que no sabría el día en que valora una vivienda? En la división por tiempo, el modelo además aprende de menos anuncios: averigua cuánto explica eso, ajustando con el mismo número de anuncios en las dos divisiones.
 
-### Done when
+### Está terminado cuando
 
-- [ ] In the split by time, no model is fitted on listings later than the ones that measure it.
-- [ ] The last quarter is used once, at the end, for the chosen setting, apart from the measurements that look for the reasons for the difference.
-- [ ] The text says, from the tables' numbers, whether the choice and the error change with the split.
-- [ ] The text says how much of the difference, if there is one, the number of listings explains, and tests at least one other possible reason with a measurement on these listings.
-- [ ] The notebook runs from top to bottom.
+- [ ] En la división por tiempo, ningún modelo se ajusta con anuncios posteriores a los que lo miden.
+- [ ] El último trimestre se usa una vez, al final, para el ajuste elegido, aparte de las mediciones que buscan las razones de la diferencia.
+- [ ] El texto dice, a partir de los números de las tablas, si la elección y el error cambian con la división.
+- [ ] El texto dice cuánto de la diferencia, si la hay, explica el número de anuncios, y comprueba al menos otra razón posible con una medición sobre estos anuncios.
+- [ ] El notebook se ejecuta de principio a fin.
 
-### Study first
+### Estudia antes
 
-- [Supervised learning](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 15: [data leakage](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/data_leakage.ipynb), and the last section of notebook 11, [folds that match the problem](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb#folds-that-match-the-problem).
-- [Splitting by time](https://github.com/avidaldo/king-county/blob/master/03-temporal_leakage.ipynb), in the King County worked example: the same question on another city's house sales.
+- [Aprendizaje supervisado](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/README.md), notebook 15: [fuga de datos](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/data_leakage.ipynb), y la última sección del notebook 11, [pliegues que se ajustan al problema](https://github.com/avidaldo/ai/blob/main/saa/supervised-learning/ml-fundamentals/validation_and_model_selection.ipynb#folds-that-match-the-problem).
+- [Dividir por tiempo](https://github.com/avidaldo/king-county/blob/master/03-temporal_leakage.ipynb), en el ejemplo resuelto de King County: la misma pregunta con las ventas de viviendas de otra ciudad.
 
-### Pull request (voluntary, for feedback)
+### Pull request (voluntaria, para recibir comentarios)
 
-From a branch of its own, such as `step-5`, with only `04_splitting_by_time.ipynb`. Its description says that it answers step 5, and what you are unsure of.
+Desde una rama propia, como `step-5`, solo con `04_splitting_by_time.ipynb`. Su descripción dice que responde al paso 5 y de qué no estás seguro.
